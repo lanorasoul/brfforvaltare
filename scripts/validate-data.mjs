@@ -303,7 +303,7 @@ const words = (s) => s.replace(LINK, "$1").replace(/\*\*/g, "").split(/\s+/).fil
 const seenMeta = new Map();
 
 function routeExists(href) {
-  const route = href.split("#")[0];
+  const route = href.split("#")[0].split("?")[0];
   if (STATIC_ROUTES.has(route)) return true;
   const m = /^\/(forvaltare|kunskap)\/([a-z0-9-]+)$/.exec(route);
   return m ? (m[1] === "forvaltare" ? providerSlugs : postSlugs).has(m[2]) : false;

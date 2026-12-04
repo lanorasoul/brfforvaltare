@@ -17,9 +17,9 @@ import type { Provider, ServiceBlock } from "@/lib/types";
 import { ScrollRegion } from "@/components/ScrollRegion";
 
 export const metadata: Metadata = {
-  title: { absolute: "Brf förvaltare pris: vad kostar ekonomisk förvaltning?" },
+  title: { absolute: "Ekonomisk förvaltning brf pris 2026: vad kostar det?" },
   description:
-    "Vad kostar en brf förvaltare? Priser för ekonomisk förvaltning för 20, 50 och 100 lägenheter, från förvaltarnas egna sidor. Med källa och datum.",
+    "Ekonomisk förvaltning för brf, pris 2026: vad det kostar för 20, 50 och 100 lägenheter enligt förvaltarnas egna priser. Med källa och datum.",
   alternates: { canonical: "/prisguide" },
 };
 

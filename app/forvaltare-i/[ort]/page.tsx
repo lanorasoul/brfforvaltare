@@ -103,8 +103,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!place) return {};
   const t = tally(Object.values(outcomesFor(place.name)));
   return {
-    title: { absolute: `Brf förvaltare i ${place.name}: jämför förvaltare och pris` },
-    description: `Brf förvaltare i ${place.name}: ${t.listed + t.national} förvaltare verkar i ${place.name} eller hela landet. Jämför pris, kundnöjdhet och tjänster för ekonomisk och teknisk förvaltning.`.slice(0, 160),
+    // Så söker styrelser: "förvaltning brf <ort>", "teknisk förvaltning <ort>" och "ekonomisk förvaltning <ort>".
+    title: { absolute: `Förvaltning brf ${place.name}: ekonomisk och teknisk förvaltning` },
+    description: `Ekonomisk och teknisk förvaltning för brf i ${place.name}: ${t.listed + t.national} förvaltare verkar här. Jämför pris, kundnöjdhet, kontor och tjänster.`,
     alternates: { canonical: `/forvaltare-i/${place.slug}` },
   };
 }

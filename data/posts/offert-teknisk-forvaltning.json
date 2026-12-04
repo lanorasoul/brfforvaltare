@@ -1,0 +1,187 @@
+{
+  "slug": "offert-teknisk-forvaltning",
+  "title": "Offert på teknisk förvaltning: så upphandlar brf:en rätt",
+  "metaTitle": "Offert teknisk förvaltning brf: så upphandlar ni rätt",
+  "description": "Så begär er brf offert på teknisk förvaltning: underlag, frågor att ställa, vad som ofta ligger utanför avtalet och hur ni jämför svaren.",
+  "keyword": "offert teknisk förvaltning",
+  "keywords": [
+    "upphandling teknisk förvaltning",
+    "byta teknisk förvaltare",
+    "bra teknisk förvaltare",
+    "offert teknisk förvaltare brf"
+  ],
+  "category": "Välja förvaltare",
+  "published": "2026-12-04",
+  "updated": "2026-12-04",
+  "answer": "Ingen av förvaltarna i jämförelsen skriver ut pris för teknisk förvaltning, så offerten är enda sättet att få ett. Bestäm först vad som ska ingå, skriv ett tydligt underlag och skicka samma underlag till minst tre förvaltare. Jämför sedan vad som ingår rad för rad, inte bara totalpriset.",
+  "points": [
+    "Priset beror på fastighetens storlek, skick och vilka tjänster som ska ingå.",
+    "Samma förvaltare kan ha flera nivåer med helt olika mycket arbete.",
+    "Stamspolning, OVK och större projekt ligger ofta utanför det löpande avtalet.",
+    "Bredablick och Fastum erbjuder en kostnadsfri genomgång innan de lämnar offert."
+  ],
+  "body": [
+    {
+      "type": "h2",
+      "id": "varfor-offert",
+      "text": "Varför ni behöver offert"
+    },
+    {
+      "type": "p",
+      "text": "Teknisk förvaltning anpassas efter fastigheten. Av {{tek.total}} förvaltare i jämförelsen anger {{tek.priced}} något pris för själva tjänsten på sin webbplats. Priset får ni alltså bara genom offert."
+    },
+    {
+      "type": "p",
+      "text": "[Bredablick](https://bredablickforvaltning.se/teknisk-forvaltning/) skriver att kostnaden beror på vilka tjänster som ska ingå, vilken slags fastighet det är och fastighetens storlek, ålder och skick. [Fastum](https://fastum.se/teknisk-forvaltning/) och [Fastighetsägarna Service](https://www.fastighetsagarna.se/tjanster/teknisk-forvaltning/) skriver samma sak."
+    },
+    {
+      "type": "h2",
+      "id": "bestam-omfattning",
+      "text": "Bestäm omfattningen innan ni frågar"
+    },
+    {
+      "type": "p",
+      "text": "En teknisk förvaltare är styrelsens stöd i frågor om fastigheten. [Riksbyggens](https://www.riksbyggen.se/fastighetsforvaltning/teknisk-forvaltning/) grundtjänst ger en bild av vad som brukar ingå: att uppdatera underhållsplanen, årlig tillsyn, bevaka myndighetskrav, upphandla leverantörer och hantera försäkrings- och skadeärenden."
+    },
+    {
+      "type": "p",
+      "text": "Omfattningen styr priset mest. [Fastum](https://fastum.se/teknisk-forvaltning/) har fem avtalsnivåer, från ett driftavtal med fyra ronderingar om året i driftutrymmen till nivåer med 48 ronderingar i gemensamma utrymmen och årlig statusbesiktning. Två offerter kan därför skilja mycket bara för att de innehåller olika mycket arbete."
+    },
+    {
+      "type": "p",
+      "text": "[Bostadsrätterna](https://www.bostadsratterna.se/nyheter/guider/2020/vem-ska-skota-om-fastigheten) råder styrelsen att utgå från tre frågor: vilken kompetens som finns i föreningen, hur mycket tid styrelsen har och vilka uppgifter som är bättre att köpa än att göra själva. Läs mer i [Vad är teknisk förvaltning?](/kunskap/vad-ar-teknisk-forvaltning)"
+    },
+    {
+      "type": "h2",
+      "id": "underlag",
+      "text": "Skriv ett underlag som går att jämföra"
+    },
+    {
+      "type": "p",
+      "text": "[Bostadsrätterna](https://www.bostadsratterna.se/nyheter/guider/2020/vem-ska-skota-om-fastigheten) rekommenderar ett tydligt skriftligt underlag, så att anbuden blir jämförbara. Ta med:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Antal lägenheter och byggnader, byggår och ungefärlig yta.",
+        "Fastighetens tekniska status och större åtgärder som är planerade.",
+        "Vilka tjänster ni vill ha: tillsyn, underhållsplan, besiktningar, upphandling, felanmälan och projektledning.",
+        "Om fastighetsskötsel ska ingå eller köpas separat.",
+        "Om föreningen är momsregistrerad."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Vår [offertmall för teknisk förvaltning](/byta-forvaltare?mall=teknisk#offert) har ett färdigt brev och frågorna nedan."
+    },
+    {
+      "type": "h2",
+      "id": "fragor",
+      "text": "Frågor att ställa till alla"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Pris per år för grundtjänsten och för varje nivå, med och utan moms.",
+        "Vad som ingår i varje nivå, punkt för punkt: antal ronderingar, besiktningar och timmar för styrelsestöd.",
+        "Om underhållsplan ingår och hur ofta den uppdateras.",
+        "Tillval och vad de kostar, till exempel OVK, systematiskt brandskyddsarbete, energideklaration och projektledning.",
+        "Hur felanmälan fungerar och om jour ingår dygnet runt.",
+        "Hur upphandling av entreprenörer går till och hur förvaltaren ersätts för den.",
+        "Avtalstid, uppsägningstid och hur priset kan ändras under avtalstiden.",
+        "Vem som blir er kontaktperson och hur många fastigheter den personen ansvarar för."
+      ]
+    },
+    {
+      "type": "h2",
+      "id": "utanfor-avtalet",
+      "text": "Det som ofta ligger utanför avtalet"
+    },
+    {
+      "type": "p",
+      "text": "[Bostadsrätterna](https://www.bostadsratterna.se/nyheter/guider/2020/vem-ska-skota-om-fastigheten) skriver att löpande avtal brukar omfatta det som återkommer ofta. Det som görs sällan eller vid behov ligger oftast utanför, till exempel stamspolning, rensning av ventilationskanaler och obligatorisk ventilationskontroll (OVK). Planerat underhåll, som en balkongrenovering, hanteras också separat."
+    },
+    {
+      "type": "p",
+      "text": "[Fastum](https://fastum.se/teknisk-forvaltning/) anger att energikartläggning, projektledning och byggledning oftast är tillval. Be därför om timpriset för arbete utanför avtalet, så att ni kan räkna på ett normalår."
+    },
+    {
+      "type": "h2",
+      "id": "jamfor-svaren",
+      "text": "Så jämför ni svaren"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Ställ upp offerterna i en tabell med samma rader: vad som ingår, tillval och pris.",
+        "Räkna fram ett pris för ett normalår, med de tillval ni faktiskt använder.",
+        "Jämför avtalstid och uppsägningstid. Ett långt avtal gör nästa byte svårare.",
+        "Be om referenser från föreningar med liknande fastigheter.",
+        "Kontrollera vilka tjänster förvaltarna själva listar i [jämförelsen av teknisk förvaltning](/teknisk-forvaltning)."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "[Bredablick](https://bredablickforvaltning.se/teknisk-forvaltning/) och [Fastum](https://fastum.se/teknisk-forvaltning/) erbjuder en kostnadsfri genomgång av föreningens behov innan de lämnar offert. Det kan vara ett bra sätt att få hjälp att formulera underlaget."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur många offerter ska vi ta in?",
+      "a": "Minst tre gör det lättare att se vad som är normalt. Skicka exakt samma underlag till alla, annars går svaren inte att jämföra."
+    },
+    {
+      "q": "Måste en brf upphandla teknisk förvaltning?",
+      "a": "Nej, det finns inget krav på att köpa tjänsten. Styrelsen kan sköta delar själv och köpa resten. Läs [Måste en brf ha en förvaltare?](/kunskap/maste-brf-ha-forvaltare)"
+    },
+    {
+      "q": "Vad kostar teknisk förvaltning?",
+      "a": "Ingen förvaltare i jämförelsen skriver ut pris för själva tjänsten. Vad som styr priset står i [Vad kostar teknisk förvaltning?](/kunskap/vad-kostar-teknisk-forvaltning)"
+    },
+    {
+      "q": "När ska vi börja om vi vill byta teknisk förvaltare?",
+      "a": "Börja med uppsägningstiden i ert nuvarande avtal och räkna bakåt. Se [Så byter ni förvaltare](/byta-forvaltare), där det finns en räknare för sista dag att säga upp."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Teknisk förvaltning för brf och fastighetsbolag",
+      "publisher": "Bredablick Förvaltning",
+      "url": "https://bredablickforvaltning.se/teknisk-forvaltning/",
+      "checked": "2026-11-06"
+    },
+    {
+      "title": "Teknisk förvaltning för BRF",
+      "publisher": "Fastum",
+      "url": "https://fastum.se/teknisk-forvaltning/",
+      "checked": "2026-11-06"
+    },
+    {
+      "title": "Teknisk förvaltning",
+      "publisher": "Fastighetsägarna Service",
+      "url": "https://www.fastighetsagarna.se/tjanster/teknisk-forvaltning/",
+      "checked": "2026-11-06"
+    },
+    {
+      "title": "Teknisk förvaltning",
+      "publisher": "Riksbyggen",
+      "url": "https://www.riksbyggen.se/fastighetsforvaltning/teknisk-forvaltning/",
+      "checked": "2026-11-06"
+    },
+    {
+      "title": "Vem ska sköta om fastigheten?",
+      "publisher": "Bostadsrätterna",
+      "url": "https://www.bostadsratterna.se/nyheter/guider/2020/vem-ska-skota-om-fastigheten",
+      "checked": "2026-11-10"
+    }
+  ],
+  "related": [
+    "vad-kostar-teknisk-forvaltning",
+    "vad-ar-teknisk-forvaltning",
+    "forvaltningsavtal-brf"
+  ],
+  "next": {
+    "href": "/teknisk-forvaltning",
+    "label": "Jämför teknisk förvaltning"
+  }
+}

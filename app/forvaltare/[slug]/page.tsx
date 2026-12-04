@@ -42,8 +42,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   ].filter(Boolean);
   // Sökordet "<namn> förvaltning brf" först. Namn som redan slutar på Förvaltning får inte ordet två gånger.
   const base = /förvaltning$/i.test(p.name) ? p.name : `${p.name} förvaltning`;
-  const long = `${base} brf: pris, omdömen och villkor`;
-  const title = long.length <= 60 ? long : `${base} brf: pris och omdömen`;
+  // Styrelser söker på "<namn> recensioner" och "<namn> förvaltning".
+  const long = `${base}: omdömen, recensioner och pris`;
+  const title = long.length <= 60 ? long : `${p.name}: omdömen, recensioner och pris`;
   const description = bits.join(" ").replace(/\u00a0/g, " ");
   return { title: { absolute: title }, description, alternates: { canonical: `/forvaltare/${p.slug}` }, openGraph: { title, description, url: `/forvaltare/${p.slug}`, images: ["/opengraph-image.png"] } };
 }
@@ -293,6 +294,8 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
               </section>
             )}
 
+            <Alternatives p={p} />
+
             <RelatedLinks p={p} />
 
             <section className="pcat" id="kallor" aria-labelledby="kallor-title">
@@ -375,6 +378,50 @@ function RelatedLinks({ p }: { p: Provider }) {
           </ul>
         </>
       )}
+    </section>
+  );
+}
+
+/** Andra förvaltare med samma huvudtjänst. Svarar på sökningar som "alternativ till HSB". Ordningen är kundnöjdhet, sedan namn. */
+function Alternatives({ p }: { p: Provider }) {
+  const data = getCompareData();
+  const cat: Category = p.ekonomisk ? "ekonomisk" : "teknisk";
+  const n = 50;
+  const others = data.rows[cat]
+    .filter((r) => r.slug !== p.slug)
+    .sort((a, b) => (b.nki?.value ?? -1) - (a.nki?.value ?? -1) || a.name.localeCompare(b.name, "sv"));
+  if (others.length === 0) return null;
+  return (
+    <section className="pcat" id="alternativ" aria-labelledby="alternativ-title">
+      <h2 className="h2 pcat-title" id="alternativ-title">
+        Alternativ till {p.name}
+      </h2>
+      <p className="muted">
+        Andra förvaltare av {CATEGORY[cat].label.toLowerCase()} i jämförelsen, med pris för {n} lägenheter och kundnöjdhet där det finns. Högst kundnöjdhet först.
+      </p>
+      <ul className="alt-list">
+        {others.map((r) => {
+          const pr = cat === "ekonomisk" ? priceRow({ slug: r.slug, name: r.name, pricing: r.pricing }, n) : null;
+          return (
+            <li key={r.slug}>
+              <Link className="alt-name" href={`/forvaltare/${r.slug}`}>
+                {r.name}
+              </Link>
+              <span className="alt-facts">
+                {pr && pr.perYear !== null ? `${priceLabel(pr, pr.perYear, "year")} per år` : "Pris på offert"}
+                <span aria-hidden="true"> · </span>
+                {r.nki ? `NKI ${r.nki.value}` : "NKI inte mätt"}
+                {r.region ? (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    {r.region}
+                  </>
+                ) : null}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

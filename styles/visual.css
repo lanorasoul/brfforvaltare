@@ -578,3 +578,54 @@
   margin-top: 16px;
   max-width: 70ch;
 }
+
+/* ---------- alternativ på en profil ---------- */
+
+.alt-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.alt-list li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.alt-name {
+  font-weight: 600;
+}
+
+.alt-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.alt-facts {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* ---------- text och frågor på kategorisidorna ---------- */
+
+.cat-copy-p {
+  margin-top: 14px;
+  max-width: 70ch;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.cat-faq-title {
+  margin-top: 40px;
+}
+
+.cat-faq {
+  margin-top: 16px;
+  max-width: 70ch;
+}
