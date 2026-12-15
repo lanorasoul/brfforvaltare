@@ -631,3 +631,95 @@ body .h4 {
   top: 0;
   transform: translateY(12px);
 }
+
+/* ---------- EB Garamond överallt ---------- */
+
+/* Garamond har små gemena bokstäver, så brödtexten behöver en större grad för att läsas lika lätt på skärm. */
+body {
+  font-size: 20px;
+  line-height: 1.55;
+  /* Raka siffror i hela sajten: priser och tabeller blir lättare att jämföra. */
+  font-variant-numeric: lining-nums;
+}
+
+.small {
+  font-size: 16px;
+}
+
+.fine {
+  font-size: 15px;
+}
+
+.lead {
+  font-size: clamp(20px, 1.9vw, 23px);
+}
+
+.mono-label {
+  font-size: 15.5px;
+}
+
+.btn {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn-xl {
+  font-size: 19.5px;
+}
+
+.nav-link {
+  font-size: 17.5px;
+}
+
+.post-table,
+.dtable,
+.kf,
+.cp-table {
+  font-size: 17px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.post-table thead th,
+.dtable thead th,
+.kf thead th {
+  font-size: 15px;
+}
+
+/* Små texter i Garamond behöver lite större grad än i en grotesk. */
+.hp-head,
+.hp-chip,
+.hp-muted,
+.pc-chips li,
+.pc-price span,
+.pc-meter-top,
+.pc-nki,
+.cv-stat dt,
+.cv-stat span,
+.cv-bar-note,
+.cv-offer,
+.kf-sub,
+.kf-region,
+.ov-k,
+.ov-sub,
+.ov-tag,
+.mxb-key,
+.mxb-row,
+.mxb-groups,
+.post-card-foot,
+.post-meta,
+.alt-facts,
+.crumbs,
+.scroll-hint,
+.cbar-label,
+.cbar-count,
+.ws-note,
+.ws-steps li {
+  font-size: 15.5px;
+}
+
+.hp-head,
+.cv-stat dt,
+.ov-k,
+.cbar-label {
+  font-size: 15px;
+}
