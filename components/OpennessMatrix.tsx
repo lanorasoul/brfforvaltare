@@ -34,7 +34,7 @@ export function OpennessMatrix() {
 
   return (
     <div className="matrix-wrap">
-      {shown.length > 0 && <MatrixBars items={bars} strongLabel="Publicerat" weakLabel="Delvis" countLabel="Berättar om det" />}
+      {shown.length > 0 && <MatrixBars items={bars} strongLabel="Står tydligt" weakLabel="Står delvis" countLabel="Visar uppgiften" />}
       <details className="mx-adv">
         <summary>Visa hela matrisen med varje förvaltare</summary>
         <ScrollRegion label={`Öppenhetsmatris för ${label}, rulla i sidled`} className="matrix-scroll" hint>

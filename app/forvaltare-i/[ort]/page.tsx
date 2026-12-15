@@ -8,6 +8,7 @@ import { ResultsTable } from "@/components/ResultsTable";
 import { getCompareData, getProviders } from "@/lib/data";
 import { joinNames, placeFacts, type PlaceFacts } from "@/lib/place-facts";
 import { priceLabel, VAT_TEXT } from "@/lib/price-label";
+import { starText } from "@/lib/rating";
 import { matchGuide, type GuideOutcome } from "@/lib/guide";
 import { GUIDE_LGH } from "@/lib/limits";
 import { findPlace, placeIndex, placePages } from "@/lib/places";
@@ -72,13 +73,13 @@ function faqFor(name: string, f: PlaceFacts, n: number): { q: string; a: string 
             .join(", ")}. Övriga lämnar pris på offert.`
         : `Ingen av förvaltarna som verkar i ${name} anger ett pris på sin webbplats. Be flera om offert på samma underlag.`,
   });
-  if (f.nki.length > 0) {
+  if (f.rated.length > 0) {
     out.push({
       q: `Vilken förvaltare i ${name} har nöjdast kunder?`,
       a: (() => {
-        const [top, ...rest] = f.nki.slice(0, 3);
-        const tail = rest.length > 0 ? `, följt av ${joinNames(rest.map((x) => `${x.name} (NKI ${x.value})`))}` : "";
-        return `Högst kundnöjdhet bland förvaltarna som verkar i ${name} har ${top.name} med NKI ${top.value}${top.year ? ` (${top.year})` : ""}${tail}, enligt Prognoscentrets mätning bland brf-styrelser. Mätningen gäller hela landet, inte bara ${name}.`;
+        const [top, ...rest] = f.rated.slice(0, 3);
+        const tail = rest.length > 0 ? `, följt av ${joinNames(rest.map((x) => `${x.name} (${starText(x.value)})`))}` : "";
+        return `Bäst betyg bland förvaltarna som verkar i ${name} har ${top.name} med ${starText(top.value)} av 5 stjärnor${tail}. Betygen kommer från omdömen på Reco eller en mätning bland brf-styrelser och gäller hela landet, inte bara ${name}.`;
       })(),
     });
   }
@@ -194,10 +195,9 @@ export default async function OrtPage({ params }: { params: Promise<Params> }) {
               ) : (
                 <li>Ingen av förvaltarna här anger ett pris på sin webbplats. Priset får ni genom offert.</li>
               )}
-              {facts.nki.length > 0 && (
+              {facts.rated.length > 0 && (
                 <li>
-                  Högst kundnöjdhet bland dem som verkar här: {facts.nki[0].name}, NKI {facts.nki[0].value}
-                  {facts.nki[0].year ? ` (${facts.nki[0].year})` : ""}.
+                  Bäst betyg från kunder bland dem som verkar här: {facts.rated[0].name}, {starText(facts.rated[0].value)} av 5 stjärnor.
                 </li>
               )}
             </ul>

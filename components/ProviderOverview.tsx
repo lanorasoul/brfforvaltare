@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { ArrowIcon, ExternalIcon, MinusIcon, PlusIcon } from "./icons";
 import { ProviderLogo } from "./ProviderLogo";
+import { Rating } from "./Stars";
 import { num } from "@/lib/format";
-import { sortRows, type OverviewRating, type OverviewRow, type SortKey } from "@/lib/overview";
+import { sortRows, type OverviewRow, type SortKey } from "@/lib/overview";
 import { priceRow, type PriceRow } from "@/lib/price";
 import { priceLabel, VAT_TEXT } from "@/lib/price-label";
 
@@ -20,7 +21,7 @@ const QUICK = [20, 50, 100];
 const SORTS: { key: SortKey; label: string }[] = [
   { key: "name", label: "Namn" },
   { key: "price", label: "Pris" },
-  { key: "nki", label: "Kundnöjdhet" },
+  { key: "rating", label: "Betyg" },
 ];
 
 const BASIS: Record<PriceRow["kind"], string> = {
@@ -50,7 +51,7 @@ export function ProviderOverview({ rows }: Props) {
     const list = rows.filter((r) => filter === "alla" || r[filter]);
     if (sort === "name") return [...list].sort((a, b) => a.name.localeCompare(b.name, "sv"));
     if (sort === "price") return sortRows(list, (r) => prices.get(r.slug)?.perYear ?? null, "asc");
-    return sortRows(list, (r) => r.nki?.value ?? null, "desc");
+    return sortRows(list, (r) => r.rating?.value ?? null, "desc");
   }, [rows, filter, sort, prices]);
 
   const commit = (v: number) => {
@@ -140,7 +141,6 @@ export function ProviderOverview({ rows }: Props) {
 }
 
 function Card({ r, n, price }: { r: OverviewRow; n: number; price: PriceRow | null }) {
-  const bestReview = r.ratings.filter((x) => x.kind !== "nki").filter((x) => !x.ownClaim && (x.count ?? 0) >= 20).sort((a, b) => (b.count ?? 0) - (a.count ?? 0))[0];
   return (
     <article className="ov-card" aria-labelledby={`ov-${r.slug}`}>
       <header className="ov-head">
@@ -164,27 +164,9 @@ function Card({ r, n, price }: { r: OverviewRow; n: number; price: PriceRow | nu
 
       <dl className="ov-stats">
         <div className="ov-stat">
-          <dt className="ov-k">Kundnöjdhet</dt>
+          <dt className="ov-k">Betyg från kunder</dt>
           <dd>
-            {r.nki ? (
-              <>
-                <a className="ov-v ov-src" href={r.nki.url} target="_blank" rel="noopener noreferrer" title={r.nki.text}>
-                  NKI {r.nki.value}
-                </a>
-                <span className="ov-sub">Snitt {r.nki.average ?? "okänt"} ({r.nki.year})</span>
-              </>
-            ) : bestReview ? (
-              <>
-                <a className="ov-v ov-src" href={bestReview.url} target="_blank" rel="noopener noreferrer" title={bestReview.text}>
-                  {bestReview.value.toLocaleString("sv-SE")} av 5
-                </a>
-                <span className="ov-sub">
-                  {num(bestReview.count ?? 0)} omdömen på {REVIEW_SITE[bestReview.kind]}
-                </span>
-              </>
-            ) : (
-              <span className="ov-v ov-none">Inte mätt</span>
-            )}
+            <Rating rating={r.rating} size={17} />
           </dd>
         </div>
       </dl>
@@ -227,4 +209,3 @@ function PriceValue({ r, n, price }: { r: OverviewRow; n: number; price: PriceRo
   );
 }
 
-const REVIEW_SITE: Record<OverviewRating["kind"], string> = { nki: "NKI", reco: "Reco", trustpilot: "Trustpilot", google: "Google", egen: "Egen kundportal" };

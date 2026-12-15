@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Brf förvaltare",
   },
   description:
-    "Jämför brf förvaltare: pris för er storlek, kundnöjdhet (NKI) och villkor för ekonomisk och teknisk förvaltning. Gratis, oberoende och med källa.",
+    "Jämför brf förvaltare: pris för er storlek, betyg från kunder och villkor för ekonomisk och teknisk förvaltning. Gratis, oberoende och med källa.",
   robots: SITE.indexable ? { index: true, follow: true } : { index: false, follow: false },
   ...(SITE.googleVerification ? { verification: { google: SITE.googleVerification } } : {}),
   applicationName: SITE.name,

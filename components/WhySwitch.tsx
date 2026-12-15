@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowIcon, ExternalIcon } from "./icons";
 import { dateLong } from "@/lib/format";
+import { getProviders } from "@/lib/data";
 import { SRC, SURVEY, SWITCH_TIME, type Cited } from "@/lib/insights";
+import { withBlock } from "@/lib/schema";
 
 function Src({ s, label = "Källa" }: { s: Cited; label?: string }) {
   return (
@@ -13,6 +15,10 @@ function Src({ s, label = "Källa" }: { s: Cited; label?: string }) {
 
 /** Varför och när det lönar sig att byta förvaltare. Varje siffra länkar till sin källa. */
 export function WhySwitch() {
+  // Räknas ur datan, så att siffran alltid stämmer med jämförelsen.
+  const blocks = withBlock(getProviders(), "ekonomisk");
+  const total = blocks.length;
+  const noPrice = blocks.filter((b) => b.block.pricing.model === "on_request").length;
   return (
     <section className="ws" aria-labelledby="ws-title">
       <div className="container">
@@ -45,14 +51,16 @@ export function WhySwitch() {
             <Src s={SRC.bostadsratterna} label="Prognoscentret via Bostadsrätterna" />
           </div>
           <div className="ws-stat">
-            <span className="mono-label">Spridning i NKI</span>
+            <span className="mono-label">Visar inget pris</span>
             <strong className="ws-big bignum">
-              {SURVEY.lowestNki}
-              <span className="ws-big-sep">till</span>
-              {SURVEY.highestNki}
+              {noPrice}
+              <span className="ws-big-sep">av</span>
+              {total}
             </strong>
-            <p>Så stor är skillnaden i kundnöjdhet (0 till 100) mellan förvaltare med minst 20 svar.</p>
-            <Src s={SRC.prognos2023} label="Prognoscentret 2023" />
+            <p>förvaltare i jämförelsen skriver inte ut något pris för ekonomisk förvaltning. Priset får ni bara genom offert.</p>
+            <Link className="ws-src" href="/prisguide">
+              Se priserna som finns
+            </Link>
           </div>
         </div>
 

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ScrollRegion } from "./ScrollRegion";
+import { Stars } from "./Stars";
+import { starRating } from "@/lib/rating";
 import { SourceLink } from "./SourceLink";
 import { getProviders, requireSource } from "@/lib/data";
 import type { PostDataKey } from "@/lib/posts";
@@ -39,27 +41,31 @@ const ProviderLink = ({ p }: { p: Provider }) => (
   </Link>
 );
 
-/** Kundnöjdhet för de förvaltare i jämförelsen som har ett offentligt NKI-värde. */
+/** Betyg från kunder, 1 till 5 stjärnor, för de förvaltare i jämförelsen som har ett. Bäst först. */
 function Nki() {
   const rows = getProviders()
-    .flatMap((p) => p.facts.ratings.filter((r) => r.kind === "nki").map((r) => ({ p, r, s: requireSource(p, r.source) })))
-    .sort((a, b) => (b.r.year ?? 0) - (a.r.year ?? 0) || b.r.value - a.r.value);
+    .flatMap((p) => {
+      const r = starRating(p);
+      return r ? [{ p, r }] : [];
+    })
+    .sort((a, b) => b.r.value - a.r.value);
   return (
     <Table
-      caption="Kundnöjdhet (NKI, 0 till 100) för förvaltare i jämförelsen som har ett offentligt värde"
-      head={["Förvaltare", "NKI", "Mätår", "Branschsnitt samma år", "Källa"]}
-      note="NKI kommer från Prognoscentrets mätning bland styrelser i bostadsrättsföreningar. Bara värden som har publicerats visas. Att en förvaltare saknas betyder att inget värde är offentligt, inte att kunderna är missnöjda."
+      caption="Betyg från kunder för förvaltarna i jämförelsen, 1 till 5 stjärnor"
+      head={["Förvaltare", "Betyg", "Så har betyget räknats", "Källa"]}
+      note="Förvaltare som saknas har inget oberoende betyg med tillräckligt många omdömen. Det betyder inte att kunderna är missnöjda."
     >
-      {rows.map(({ p, r, s }) => (
-        <tr key={`${p.slug}${r.year}`}>
+      {rows.map(({ p, r }) => (
+        <tr key={p.slug}>
           <th scope="row">
             <ProviderLink p={p} />
           </th>
-          <td className="num">{r.value}</td>
-          <td className="num">{r.year}</td>
-          <td className="num">{r.average}</td>
           <td>
-            <SourceLink url={s.url} checked={s.checked} />
+            <Stars value={r.value} size={14} />
+          </td>
+          <td>{r.detail}</td>
+          <td>
+            <SourceLink url={r.url} checked={r.checked} />
           </td>
         </tr>
       ))}

@@ -3,31 +3,18 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCompare } from "./CompareProvider";
-import { ArrowIcon, CheckIcon, StatusMark } from "./icons";
+import { ArrowIcon } from "./icons";
 import { ProviderLogo } from "./ProviderLogo";
+import { Rating } from "./Stars";
 import type { CompareRow } from "@/lib/compare";
 import { num } from "@/lib/format";
 import { priceRow, type PriceRow } from "@/lib/price";
 import { priceLabel, VAT_TEXT } from "@/lib/price-label";
-import { DISCLOSURE_KEYS, FEATURES } from "@/lib/schema";
 
 // Den visuella delen av kategorisidorna: nyckeltal, prisdiagram och ett kort per förvaltare.
 // Allt räknas ur samma data som tabellerna, som finns kvar längre ned för den som vill se varje uppgift.
 
 const priceOf = (r: CompareRow, n: number): PriceRow => priceRow({ slug: r.slug, name: r.name, pricing: r.pricing }, n);
-
-/** Antal tjänster som förvaltaren listar, och hur många av dem som uttryckligen ingår. */
-function featureCount(r: CompareRow) {
-  const keys = FEATURES[r.category];
-  const listed = keys.filter((f) => r.features[f.key] !== undefined).length;
-  const included = keys.filter((f) => r.features[f.key] === "included").length;
-  return { listed, included, total: keys.length };
-}
-
-function openCount(r: CompareRow) {
-  const keys = DISCLOSURE_KEYS[r.category];
-  return { published: keys.filter((k) => r.disclosure[k.key] === "published").length, total: keys.length };
-}
 
 /** Fyra siffror överst som sammanfattar läget för vald ort och storlek. */
 export function CategoryStats() {
@@ -35,7 +22,7 @@ export function CategoryStats() {
   const rows = shown.map((s) => s.row);
   const prices = rows.map((r) => priceOf(r, n).perYear).filter((v): v is number => v !== null);
   const notice = rows.filter((r) => r.notice).length;
-  const nki = rows.filter((r) => r.nki).length;
+  const rated = rows.filter((r) => r.rating).length;
   const low = prices.length > 0 ? Math.min(...prices) : null;
   const high = prices.length > 1 ? Math.max(...prices) : null;
 
@@ -44,7 +31,7 @@ export function CategoryStats() {
     { k: "Anger pris", v: `${prices.length} av ${rows.length}`, sub: "resten lämnar offert" },
     category === "ekonomisk"
       ? { k: `Lägsta publicerade pris, ${n} lgh`, v: low === null ? "Inget" : `${num(low)} kr`, sub: high === null ? "per år" : `per år, högsta ${num(high)} kr` }
-      : { k: "Har kundnöjdhet (NKI)", v: `${nki} av ${rows.length}`, sub: "mätt av Prognoscentret" },
+      : { k: "Har betyg från kunder", v: `${rated} av ${rows.length}`, sub: "1 till 5 stjärnor" },
     { k: "Anger uppsägningstid", v: `${notice} av ${rows.length}`, sub: "på sina egna sidor" },
   ];
 
@@ -98,7 +85,6 @@ export function PriceChart() {
               <span className="cv-bar-fill" style={{ width: `${((p.perYear ?? 0) / max) * 100}%` }} />
             </span>
             <span className="cv-bar-value">
-              <StatusMark status={p.status ?? "none"} />
               {priceLabel(p, p.perYear ?? 0, "year")}
             </span>
             <span className="cv-bar-note">
@@ -116,34 +102,14 @@ export function PriceChart() {
   );
 }
 
-/** En mätare med etikett, siffra och stapel. */
-function Meter({ label, value, total, strong, hint }: { label: string; value: number; total: number; strong?: number; hint: string }) {
-  return (
-    <div className="pc-meter" title={hint}>
-      <div className="pc-meter-top">
-        <span>{label}</span>
-        <strong>
-          {value} av {total}
-        </strong>
-      </div>
-      <span className="pc-meter-track" aria-hidden="true">
-        {strong !== undefined && <span className="pc-meter-strong" style={{ width: `${(strong / total) * 100}%` }} />}
-        <span className="pc-meter-fill" style={{ width: `${((value - (strong ?? 0)) / total) * 100}%` }} />
-      </span>
-      <span className="sr-only">{hint}</span>
-    </div>
-  );
-}
-
-type Sort = "name" | "price" | "nki" | "open";
+type Sort = "name" | "price" | "rating";
 const SORTS: { key: Sort; label: string }[] = [
   { key: "name", label: "Namn" },
-  { key: "price", label: "Pris" },
-  { key: "nki", label: "Kundnöjdhet" },
-  { key: "open", label: "Öppenhet" },
+  { key: "price", label: "Lägst pris" },
+  { key: "rating", label: "Bäst betyg" },
 ];
 
-/** Ett kort per förvaltare med det viktigaste: pris, kundnöjdhet, tjänster och hur mycket de berättar. */
+/** Ett kort per förvaltare med det viktigaste: pris, betyg från kunder och var de finns. */
 export function ProviderCards() {
   const { shown, n, ort } = useCompare();
   const [sort, setSort] = useState<Sort>("name");
@@ -152,8 +118,7 @@ export function ProviderCards() {
     const rows = shown.map((s) => ({ ...s, price: priceOf(s.row, n) }));
     const last = (v: number | null) => (v === null ? Number.POSITIVE_INFINITY : v);
     if (sort === "price") return [...rows].sort((a, b) => last(a.price.perYear) - last(b.price.perYear));
-    if (sort === "nki") return [...rows].sort((a, b) => (b.row.nki?.value ?? -1) - (a.row.nki?.value ?? -1));
-    if (sort === "open") return [...rows].sort((a, b) => openCount(b.row).published - openCount(a.row).published);
+    if (sort === "rating") return [...rows].sort((a, b) => (b.row.rating?.value ?? -1) - (a.row.rating?.value ?? -1));
     return rows;
   }, [shown, n, sort]);
 
@@ -173,8 +138,6 @@ export function ProviderCards() {
       </div>
       <ul className="pc-grid">
         {list.map(({ row: r, price: p }) => {
-          const f = featureCount(r);
-          const o = openCount(r);
           return (
             <li key={r.slug} className="pc">
               <div className="pc-head">
@@ -201,37 +164,15 @@ export function ProviderCards() {
                 )}
               </div>
 
-              <div className="pc-nki">
-                <span className="pc-nki-k">Kundnöjdhet</span>
-                {r.nki ? (
-                  <a className="pc-nki-v" href={r.nki.url} target="_blank" rel="noopener noreferrer">
-                    NKI {r.nki.value}
-                    {r.nki.average !== null && (
-                      <span className={r.nki.value >= r.nki.average ? "pc-up" : "pc-down"}>
-                        {r.nki.value >= r.nki.average ? "över" : "under"} snittet {r.nki.average}
-                      </span>
-                    )}
-                  </a>
-                ) : (
-                  <span className="pc-muted">Inte mätt</span>
-                )}
+              <div className="pc-rating">
+                <span className="pc-k">Betyg från kunder</span>
+                <Rating rating={r.rating} />
               </div>
 
-              <Meter
-                label="Tjänster listade"
-                value={f.listed}
-                strong={f.included}
-                total={f.total}
-                hint={`${f.listed} av ${f.total} tjänster står på förvaltarens sida, ${f.included} av dem som ingår.`}
-              />
-              <Meter label="Berättar öppet" value={o.published} total={o.total} hint={`${o.published} av ${o.total} uppgifter står tydligt på förvaltarens sida.`} />
-
-              <ul className="pc-chips">
-                <li data-on={r.notice ? "yes" : "no"}>
-                  {r.notice ? <CheckIcon size={11} /> : null}Uppsägningstid {r.notice ? "angiven" : "anges inte"}
-                </li>
-                <li data-on="yes">{r.coverage.scope === "national" ? "Hela landet" : r.coverage.scope === "regional" ? "Regionalt" : "Område anges inte"}</li>
-                {r.levelNames.length > 0 && <li data-on="yes">{r.levelNames.length} paket</li>}
+              <ul className="pc-facts">
+                <li>{r.coverage.scope === "national" ? "Finns i hela landet" : r.coverage.scope === "regional" ? (r.region ? `Finns i ${r.region}` : `Finns i ${r.coverage.places.slice(0, 2).join(", ")}${r.coverage.places.length > 2 ? " med flera" : ""}`) : "Område anges inte"}</li>
+                <li>{r.notice ? "Uppsägningstiden står på deras sida" : "Fråga om uppsägningstiden"}</li>
+                {r.levelNames.length > 1 && <li>{r.levelNames.length} paket att välja mellan</li>}
               </ul>
 
               <Link className="pc-go" href={`/forvaltare/${r.slug}`}>

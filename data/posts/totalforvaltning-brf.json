@@ -13,7 +13,7 @@
   "category": "Välja förvaltare",
   "published": "2026-11-10",
   "updated": "2026-11-10",
-  "answer": "Totalförvaltning betyder att samma bolag sköter både ekonomisk och teknisk förvaltning. Det ger en kontakt och enklare samordning. Men i Prognoscentrets mätning 2023 var föreningar som anlitade samma bolag för båda delarna mindre nöjda (NKI 59) än snittet (62). Välj efter vad föreningen behöver, inte efter paketet.",
+  "answer": "Totalförvaltning betyder att samma bolag sköter både ekonomisk och teknisk förvaltning. Det ger en kontakt och enklare samordning. Men i Prognoscentrets mätning 2023 var föreningar som anlitade samma bolag för båda delarna mindre nöjda, 3,0 av 5 mot snittet 3,1. Välj efter vad föreningen behöver, inte efter paketet.",
   "points": [
     "{{both}} av {{providers}} förvaltare i vår jämförelse erbjuder både ekonomisk och teknisk förvaltning.",
     "Fördelen är samordning: ekonomen och teknikern delar information.",
@@ -87,7 +87,7 @@
     {
       "type": "ul",
       "items": [
-        "**2023:** Föreningar som anlitade samma bolag för både teknisk och ekonomisk förvaltning hade NKI 59, mot 62 för alla. Det framgår av [Prognoscentrets pressmeddelande](https://press.prognoscentret.se/posts/pressreleases/manga-bostadsrattsforeningar-ar-missnojda-med).",
+        "**2023:** Föreningar som anlitade samma bolag för både teknisk och ekonomisk förvaltning gav sin förvaltare 3,0 av 5, mot 3,1 för alla. Det framgår av [Prognoscentrets pressmeddelande](https://press.prognoscentret.se/posts/pressreleases/manga-bostadsrattsforeningar-ar-missnojda-med).",
         "**2024:** Föreningar som anlitade en förvaltare som var specialiserad på antingen ekonomisk eller teknisk förvaltning var nöjdare än de vars förvaltare erbjöd båda delarna, enligt [Bostadsrätternas sammanfattning](https://www.bostadsratterna.se/nyheter/artiklar/2025/33-procent-vill-byta-forvaltare)."
       ]
     },

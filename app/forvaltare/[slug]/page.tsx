@@ -17,7 +17,9 @@ import { overviewRows } from "@/lib/overview";
 import { priceRow } from "@/lib/price";
 import { priceLabel, VAT_TEXT } from "@/lib/price-label";
 import { CATEGORIES, CATEGORY } from "@/lib/schema";
-import { NKI_AVERAGE, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { MIN_REVIEWS, starRating, starText } from "@/lib/rating";
+import { Stars } from "@/components/Stars";
 import type { Category, Provider, Service } from "@/lib/types";
 
 type Params = { slug: string };
@@ -33,11 +35,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = getProvider(slug);
   if (!p) return {};
   const services = [p.ekonomisk && "ekonomisk", p.teknisk && "teknisk"].filter(Boolean).join(" och ");
-  const nki = p.facts.ratings.find((r) => r.kind === "nki");
+  const rating = starRating(p);
   const bits = [
     `${p.name} erbjuder ${services} förvaltning för bostadsrättsföreningar.`,
     p.facts.clients ? `${p.facts.clients.value.toLocaleString("sv-SE")} kunder.` : "",
-    nki ? `NKI ${nki.value} (${nki.year}).` : "",
+    rating ? `Betyg ${starText(rating.value)} av 5.` : "",
     "Pris, omdömen och villkor med källa.",
   ].filter(Boolean);
   // Sökordet "<namn> förvaltning brf" först. Namn som redan slutar på Förvaltning får inte ordet två gånger.
@@ -243,21 +245,29 @@ export default async function ProviderPage({ params }: { params: Promise<Params>
               </div>
 
               <div className="psub">
-                <h3 className="h4 psub-head">Kundnöjdhet och omdömen</h3>
-                {ov.ratings.length > 0 ? (
-                  <ul className="bullets">
-                    {ov.ratings.map((r, i) => (
-                      <li key={i}>
-                        {r.text} {r.ownClaim && <span className="fine">(förvaltarens egen uppgift)</span>} <SourceLink url={r.url} checked={r.checked} />
-                      </li>
-                    ))}
-                  </ul>
+                <h3 className="h4 psub-head">Betyg från kunder</h3>
+                {ov.rating ? (
+                  <div className="prating">
+                    <Stars value={ov.rating.value} size={24} />
+                    <p className="psec-text">
+                      {ov.rating.detail} <SourceLink url={ov.rating.url} checked={ov.rating.checked} />
+                    </p>
+                  </div>
                 ) : (
-                  <p className="muted psec-text">Inget offentligt NKI-värde och inga omdömen med antal som vi har hittat.</p>
+                  <p className="muted psec-text">Vi har inte hittat något oberoende betyg med tillräckligt många omdömen.</p>
                 )}
-                <p className="fine psec-src">
-                  NKI kommer från Prognoscentrets årliga mätning bland bostadsrättsföreningar. Branschsnittet {NKI_AVERAGE.year} var {NKI_AVERAGE.value}.
-                </p>
+                {otherRatings(ov).length > 0 && (
+                  <>
+                    <p className="fine psec-src">Andra betyg som inte räknas in:</p>
+                    <ul className="bullets">
+                      {otherRatings(ov).map((r) => (
+                        <li key={r.key}>
+                          {r.text} <SourceLink url={r.url} checked={r.checked} />
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
 
               <div className="psub">
@@ -389,7 +399,7 @@ function Alternatives({ p }: { p: Provider }) {
   const n = 50;
   const others = data.rows[cat]
     .filter((r) => r.slug !== p.slug)
-    .sort((a, b) => (b.nki?.value ?? -1) - (a.nki?.value ?? -1) || a.name.localeCompare(b.name, "sv"));
+    .sort((a, b) => (b.rating?.value ?? -1) - (a.rating?.value ?? -1) || a.name.localeCompare(b.name, "sv"));
   if (others.length === 0) return null;
   return (
     <section className="pcat" id="alternativ" aria-labelledby="alternativ-title">
@@ -397,7 +407,7 @@ function Alternatives({ p }: { p: Provider }) {
         Alternativ till {p.name}
       </h2>
       <p className="muted">
-        Andra förvaltare av {CATEGORY[cat].label.toLowerCase()} i jämförelsen, med pris för {n} lägenheter och kundnöjdhet där det finns. Högst kundnöjdhet först.
+        Andra förvaltare av {CATEGORY[cat].label.toLowerCase()} i jämförelsen, med pris för {n} lägenheter och betyg från kunder. Bäst betyg först.
       </p>
       <ul className="alt-list">
         {others.map((r) => {
@@ -410,7 +420,7 @@ function Alternatives({ p }: { p: Provider }) {
               <span className="alt-facts">
                 {pr && pr.perYear !== null ? `${priceLabel(pr, pr.perYear, "year")} per år` : "Pris på offert"}
                 <span aria-hidden="true"> · </span>
-                {r.nki ? `NKI ${r.nki.value}` : "NKI inte mätt"}
+                {r.rating ? `${starText(r.rating.value)} av 5 stjärnor` : "Inget betyg ännu"}
                 {r.region ? (
                   <>
                     <span aria-hidden="true"> · </span>
@@ -424,4 +434,18 @@ function Alternatives({ p }: { p: Provider }) {
       </ul>
     </section>
   );
+}
+
+const SITE_NAME = { reco: "Reco", trustpilot: "Trustpilot", google: "Google", egen: "förvaltarens egen kundportal", nki: "Prognoscentret" } as const;
+
+/** Betyg som finns men inte ligger till grund för stjärnorna, i vardagligt språk. */
+function otherRatings(ov: ReturnType<typeof overviewRows>[number]) {
+  return ov.ratings
+    .filter((r) => !(ov.rating && r.url === ov.rating.url))
+    .map((r, i) => {
+      const value = r.scale === 100 ? starText(r.value / 20) : starText(r.value);
+      if (r.scale === 100) return { key: `${r.kind}${i}`, text: `${value} av 5 i mätningen bland brf-styrelser${r.year ? ` ${r.year}` : ""}.`, url: r.url, checked: r.checked };
+      const why = r.ownClaim ? "enligt förvaltaren själv" : r.count !== null && r.count < MIN_REVIEWS ? `från bara ${r.count} omdömen` : "";
+      return { key: `${r.kind}${i}`, text: `${value} av 5 på ${SITE_NAME[r.kind]}${why ? `, ${why}` : ""}.`, url: r.url, checked: r.checked };
+    });
 }

@@ -2,7 +2,7 @@
 
 import { useCompare } from "./CompareProvider";
 import { matrixStats } from "@/lib/matrix";
-import { CATEGORY, DISCLOSURE_KEYS } from "@/lib/schema";
+import { CATEGORY } from "@/lib/schema";
 
 /** Namnet på vald kategori, för rubriker som ska följa med när man byter. */
 export function CategoryLabel({ lower = false }: { lower?: boolean }) {
@@ -25,7 +25,7 @@ export function OpennessLead() {
   if (stats.providers === 0) return <>Ingen förvaltare att visa för vald ort.</>;
   return (
     <>
-      Vi letade efter {DISCLOSURE_KEYS[category].length} uppgifter om {label} hos varje förvaltare. {stats.total.published} av {stats.cells} står tydligt på förvaltarens egen sida.
+      Det här borde ni kunna läsa på varje förvaltares webbplats, till exempel pris och uppsägningstid. Av {stats.cells} sådana uppgifter om {label} står {stats.total.published} tydligt.
     </>
   );
 }

@@ -1,5 +1,6 @@
 // Underlag till översikten på startsidan: en rad per förvaltare med det en styrelse frågar först.
 // Ren logik utan beroenden, testad i scripts/overview.test.mjs.
+import { starRating, type Stars } from "./rating.ts";
 import type { Pricing, Provider, Rating } from "./types.ts";
 
 export interface Linked {
@@ -42,8 +43,8 @@ export interface OverviewRow {
   employees: (Linked & { value: number }) | null;
   terms: Linked[];
   ratings: OverviewRating[];
-  /** NKI från Prognoscentret, om förvaltaren har ett redovisat värde. */
-  nki: OverviewRating | null;
+  /** Kundnöjdhet som 1 till 5 stjärnor, eller null om inget oberoende betyg finns. */
+  rating: Stars | null;
 }
 
 /** Bygger en rad per förvaltare. Kastar om en källa saknas, vilket datakontrollen redan stoppar. */
@@ -75,7 +76,6 @@ export function overviewRows(providers: Provider[]): OverviewRow[] {
         checked: s.checked,
       };
     });
-    const nki = ratings.filter((r) => r.kind === "nki").sort((a, b) => (b.year ?? 0) - (a.year ?? 0))[0] ?? null;
     const pick = <T extends { text: string; source: string }>(f: T | undefined) => {
       const l = link(f);
       if (!l) return null;
@@ -103,12 +103,12 @@ export function overviewRows(providers: Provider[]): OverviewRow[] {
         return { text: t.text, url: s.url, checked: s.checked };
       }),
       ratings,
-      nki,
+      rating: starRating(p),
     };
   });
 }
 
-export type SortKey = "name" | "price" | "nki";
+export type SortKey = "name" | "price" | "rating";
 
 /**
  * Sorterar raderna. Namn är standard. Övriga ordningar väljer besökaren själv, och rader som saknar

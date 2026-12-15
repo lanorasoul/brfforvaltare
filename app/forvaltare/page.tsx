@@ -3,17 +3,18 @@ import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { ProviderListLd } from "@/components/ProviderListLd";
 import { ProviderLogo } from "@/components/ProviderLogo";
+import { Rating } from "@/components/Stars";
+import { starRating } from "@/lib/rating";
 import { ArrowIcon, CheckIcon } from "@/components/icons";
 import { getProviders } from "@/lib/data";
 import { priceRow } from "@/lib/price";
 import { priceLabel, VAT_TEXT } from "@/lib/price-label";
-import { CATEGORIES, DISCLOSURE_KEYS } from "@/lib/schema";
 import type { Provider, Service } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: { absolute: `Brf förvaltare: ${getProviders().length} förvaltare jämförda med pris och NKI` },
+  title: { absolute: `Brf förvaltare: ${getProviders().length} förvaltare jämförda med pris och betyg` },
   description:
-    "Alla brf förvaltare i jämförelsen: HSB, Riksbyggen, SBC, Nabo med flera. Pris, kundnöjdhet (NKI) och tjänster för ekonomisk och teknisk förvaltning.",
+    "Alla brf förvaltare i jämförelsen: HSB, Riksbyggen, SBC, Nabo med flera. Pris, betyg från kunder och tjänster för ekonomisk och teknisk förvaltning.",
   alternates: { canonical: "/forvaltare" },
 };
 
@@ -28,13 +29,7 @@ function firstSentence(s: string): string {
 function ProviderCard({ p }: { p: Provider }) {
   const eko = p.ekonomisk;
   const price = eko ? priceRow({ slug: p.slug, name: p.name, pricing: eko.pricing }, 50) : null;
-  const nki = p.facts.ratings.filter((r) => r.kind === "nki").sort((a, b) => (b.year ?? 0) - (a.year ?? 0))[0];
-  const open = CATEGORIES.flatMap((c) => {
-    const b = p[c];
-    return b ? DISCLOSURE_KEYS[c].map((k) => b.disclosure[k.key]) : [];
-  });
-  const published = open.filter((v) => v === "published").length;
-
+  const rating = starRating(p);
   return (
     <li className="pc">
       <div className="pc-head">
@@ -73,31 +68,11 @@ function ProviderCard({ p }: { p: Provider }) {
         )}
       </div>
 
-      <div className="pc-nki">
-        <span className="pc-nki-k">Kundnöjdhet</span>
-        {nki ? (
-          <span className="pc-nki-v">
-            NKI {nki.value}
-            {nki.average != null && <span className={nki.value >= nki.average ? "pc-up" : "pc-down"}>{nki.value >= nki.average ? "över" : "under"} snittet {nki.average}</span>}
-          </span>
-        ) : (
-          <span className="pc-muted">Inte mätt</span>
-        )}
+      <div className="pc-rating">
+        <span className="pc-k">Betyg från kunder</span>
+        <Rating rating={rating} />
       </div>
 
-      {open.length > 0 && (
-        <div className="pc-meter">
-          <div className="pc-meter-top">
-            <span>Berättar öppet</span>
-            <strong>
-              {published} av {open.length}
-            </strong>
-          </div>
-          <span className="pc-meter-track" aria-hidden="true">
-            <span className="pc-meter-fill" style={{ width: `${(published / open.length) * 100}%` }} />
-          </span>
-        </div>
-      )}
 
       <Link className="pc-go" href={`/forvaltare/${p.slug}`}>
         Se profil <ArrowIcon size={12} />

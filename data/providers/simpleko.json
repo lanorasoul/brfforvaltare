@@ -151,7 +151,7 @@
     },
     "claims": [
       {
-        "text": "Branschens nöjdaste kunder tredje året i rad, med NKI 78.",
+        "text": "Branschens nöjdaste kunder tredje året i rad, med 3,9 av 5 i Prognoscentrets mätning bland styrelser.",
         "source": "e1",
         "by": "förvaltaren"
       },
@@ -228,7 +228,7 @@
     {
       "id": "f2",
       "url": "https://www.riksbyggen.se/om-riksbyggen/pressrum/2026/3436832/",
-      "title": "Simpleko vinnare i kundnöjdhet (Riksbyggen om Prognoscentrets NKI 2025)",
+      "title": "Simpleko vinnare i kundnöjdhet (Riksbyggen om Prognoscentrets mätning 2025)",
       "checked": "2026-11-06",
       "scope": "general"
     },

@@ -9,6 +9,7 @@ import { dateLong, kr, num } from "@/lib/format";
 import { allMatrixStats, pricedCount } from "@/lib/matrix";
 import { CATEGORY, DISCLOSURE_KEYS, FEATURE_STATE, FEATURE_STATE_ORDER, FEATURES, withBlock } from "@/lib/schema";
 import { HSB_REGIONALS_TOTAL, isHsb, NKI_AVERAGE, SITE } from "@/lib/site";
+import { starText } from "@/lib/rating";
 
 export const metadata: Metadata = {
   title: { absolute: "Så jämför vi brf förvaltare: metod och källor" },
@@ -92,10 +93,10 @@ export default function MetodPage() {
                   Allmän vägledning från andra än förvaltare, till exempel en offertförmedlare, visas separat och med avsändare. Den används aldrig som underlag för en förvaltares pris.
                 </li>
                 <li>
-                  Kundnöjdhet (NKI) kommer från analysföretaget Prognoscentret, som varje år frågar styrelser i omkring 6 500 bostadsrättsföreningar. Bara förvaltare med minst 20 svar får ett eget värde, och bara de värden som har publicerats visas här. Branschsnittet {NKI_AVERAGE.year} var {NKI_AVERAGE.value}.
+                  Betyget från kunder visas alltid som 1 till 5 stjärnor. Finns minst 20 omdömen på Reco visar vi snittet av dem. Annars använder vi analysföretaget Prognoscentrets årliga mätning bland styrelser i omkring 6 500 bostadsrättsföreningar. Den görs på en skala till 100, och vi delar med 20. Snittet i branschen {NKI_AVERAGE.year} var {starText(NKI_AVERAGE.value / 20)} av 5.
                 </li>
                 <li>
-                  Omdömen från Reco visas med antal omdömen. Under 20 omdömen märks betyget som för få för slutsatser. Betyg som bara förvaltaren själv anger, till exempel från Google, Trustpilot eller en egen kundportal, märks Enligt förvaltaren.
+                  Betyg med färre än 20 omdömen, och betyg som bara förvaltaren själv anger, till exempel från Google, Trustpilot eller en egen kundportal, räknas inte in i stjärnorna. De står på förvaltarens profil med förklaring.
                 </li>
                 <li>
                   Just nu har vi {providers.length} förvaltare: {eko.length} med ekonomisk och {tek.length} med teknisk förvaltning. Vi har börjat med stora och välkända förvaltare och lägger till fler. Urvalet är ingen rangordning. Datan kontrollerades senast {dateLong(SITE.dataCheckedAt)}.
@@ -458,7 +459,7 @@ export default function MetodPage() {
                 <li>Priser och villkor ändras. Varje uppgift visar när vi läste den, men fråga alltid förvaltaren innan ni bestämmer er.</li>
                 <li>Vi tolkar sidor som människor har skrivit för människor. Kan en uppgift läsas på två sätt skriver vi det och märker den antagande.</li>
                 <li>
-                  Vi bedömer inte kvalitet själva. Kundnöjdhet visas som Prognoscentrets NKI och som betyg från Reco, med källa. Betyg som bara förvaltaren själv anger märks som förvaltarens egen uppgift.
+                  Vi bedömer inte kvalitet själva. Betyget från kunder kommer från omdömen på Reco eller Prognoscentrets mätning bland styrelser, alltid med källa.
                 </li>
                 <li>Sajten ger ingen juridisk eller ekonomisk rådgivning.</li>
               </ul>

@@ -16,6 +16,7 @@ import { buildCompareData } from "@/lib/compare";
 import { num } from "@/lib/format";
 import { plainText } from "@/lib/post-text";
 import { priceRow } from "@/lib/price";
+import { starText } from "@/lib/rating";
 import { getCompareData, getProviders } from "@/lib/data";
 import { pricedCount } from "@/lib/matrix";
 import { QUESTIONS } from "@/lib/offer";
@@ -37,10 +38,11 @@ function categoryCopy(category: Category, rows: ReturnType<typeof buildCompareDa
     .map((r) => ({ r, p: priceRow({ slug: r.slug, name: r.name, pricing: r.pricing }, n) }))
     .filter((x) => x.p.perYear !== null)
     .sort((a, b) => (a.p.perYear ?? 0) - (b.p.perYear ?? 0));
-  const nki = rows.filter((r) => r.nki).sort((a, b) => (b.nki?.value ?? 0) - (a.nki?.value ?? 0));
+  const rated = rows.filter((r) => r.rating).sort((a, b) => (b.rating?.value ?? 0) - (a.rating?.value ?? 0));
   const noticeCount = rows.filter((r) => r.notice).length;
   const noticeText = noticeCount === 0 ? `Ingen av de ${total} förvaltarna skriver ut uppsägningstiden för sitt avtal.` : `${noticeCount} av ${total} förvaltare skriver ut uppsägningstiden för sitt avtal.`;
-  const topNki = nki.length > 0 ? `${nki[0].name} har högst kundnöjdhet med NKI ${nki[0].nki?.value}${nki.length > 1 ? `, följt av ${nki[1].name} med ${nki[1].nki?.value}` : ""}.` : "";
+  const stars = (v: number) => `${starText(v)} av 5`;
+  const topNki = rated.length > 0 ? `${rated[0].name} har bäst betyg från kunderna, ${stars(rated[0].rating?.value ?? 0)}${rated.length > 1 ? `, följt av ${rated[1].name} med ${stars(rated[1].rating?.value ?? 0)}` : ""}.` : "";
 
   if (category === "ekonomisk") {
     const priceText =
@@ -52,12 +54,12 @@ function categoryCopy(category: Category, rows: ReturnType<typeof buildCompareDa
       paras: [
         `Ekonomisk förvaltning betyder att en förvaltare sköter föreningens bokföring, avisering av avgifter, leverantörsfakturor, budget, bokslut och årsredovisning. Styrelsen har kvar ansvaret och attesterar fakturorna. Läs mer i [vad som ingår i ekonomisk förvaltning](/kunskap/vad-ingar-i-ekonomisk-forvaltning).`,
         `${priceText} Se [ekonomisk förvaltning brf pris](/prisguide) för er storlek och [vilken förvaltare som är billigast](/kunskap/billigaste-forvaltaren-brf).`,
-        `${noticeText} ${topNki} Siffrorna kommer från Prognoscentrets mätning av [kundnöjdhet bland brf-styrelser](/kunskap/basta-forvaltaren-brf).`,
+        `${noticeText} ${topNki} Betygen kommer från omdömen på Reco och från [en mätning bland brf-styrelser](/kunskap/basta-forvaltaren-brf).`,
       ],
       faq: [
         { q: "Vad kostar ekonomisk förvaltning för en brf?", a: `${priceText} Mindre föreningar betalar mer per lägenhet. Räkna på er storlek i [prisguiden](/prisguide).` },
         { q: "Vad ingår i ekonomisk förvaltning?", a: "Normalt löpande bokföring, leverantörsfakturor, avisering av avgifter, budget, bokslut, årsredovisning och deklaration. Överlåtelser, pantnoteringar och flerårsbudget kostar ofta extra. Se [vad som ingår](/kunskap/vad-ingar-i-ekonomisk-forvaltning)." },
-        ...(topNki ? [{ q: "Vilken ekonomisk förvaltare har nöjdast kunder?", a: `${topNki} Värdena kommer från Prognoscentrets mätning bland brf-styrelser. Se [bästa förvaltaren för brf](/kunskap/basta-forvaltaren-brf).` }] : []),
+        ...(topNki ? [{ q: "Vilken ekonomisk förvaltare har nöjdast kunder?", a: `${topNki} Betygen är 1 till 5 stjärnor från omdömen på Reco eller en mätning bland brf-styrelser. Se [bästa förvaltaren för brf](/kunskap/basta-forvaltaren-brf).` }] : []),
         { q: "Hur byter vi ekonomisk förvaltare?", a: "Kontrollera uppsägningstiden i ert avtal, be minst tre förvaltare om offert på samma underlag, besluta i styrelsen och säg upp skriftligt. Alla steg finns i [Så byter ni förvaltare](/byta-forvaltare)." },
       ],
     };
@@ -73,7 +75,7 @@ function categoryCopy(category: Category, rows: ReturnType<typeof buildCompareDa
       { q: "Vad kostar teknisk förvaltning för en brf?", a: "Ingen av förvaltarna i jämförelsen skriver ut pris för själva tjänsten. Priset beror på fastighetens storlek, skick och vilka tjänster som ska ingå. Se [vad teknisk förvaltning kostar](/kunskap/vad-kostar-teknisk-forvaltning)." },
       { q: "Vad är skillnaden mellan teknisk förvaltning och fastighetsskötsel?", a: "Teknisk förvaltning handlar om att planera och följa upp fastigheten på lång sikt. Fastighetsskötsel är den dagliga driften, som ronderingar, lampbyten och enklare felanmälningar. Se [vad teknisk förvaltning är](/kunskap/vad-ar-teknisk-forvaltning)." },
       { q: "Hur begär vi offert på teknisk förvaltning?", a: "Bestäm vad som ska ingå, skriv ett tydligt underlag och skicka samma underlag till minst tre förvaltare. Se [offert på teknisk förvaltning](/kunskap/offert-teknisk-forvaltning)." },
-      ...(topNki ? [{ q: "Vilken teknisk förvaltare har nöjdast kunder?", a: `${topNki} Prognoscentrets mätning gäller förvaltaren som helhet, inte bara teknisk förvaltning.` }] : []),
+      ...(topNki ? [{ q: "Vilken teknisk förvaltare har nöjdast kunder?", a: `${topNki} Betyget gäller förvaltaren som helhet, inte bara teknisk förvaltning.` }] : []),
     ],
   };
 }
@@ -121,7 +123,7 @@ export function CategoryView({ category }: { category: Category }) {
                 <h2 className="h3" id="kf-title">
                   Förvaltarna
                 </h2>
-                <p className="muted hub-lead">Ingen har betalat för sin plats. Mörk stapel betyder att tjänsten ingår.</p>
+                <p className="muted hub-lead">Ingen har betalat för sin plats. Tryck på ett kort för att se allt om förvaltaren.</p>
               </div>
               <ProviderCards />
               <details className="mx-adv">
@@ -137,7 +139,7 @@ export function CategoryView({ category }: { category: Category }) {
                 <h2 className="h3" id="fm-title">
                   Tjänster inom <CategoryLabel lower />
                 </h2>
-                <p className="muted hub-lead">Hur många förvaltare som listar varje tjänst. Tryck på en rad för att se vilka.</p>
+                <p className="muted hub-lead">Hur många av förvaltarna som har varje tjänst. Tryck på en rad för att se vilka.</p>
               </div>
               <FeatureMatrix />
             </div>
@@ -147,7 +149,7 @@ export function CategoryView({ category }: { category: Category }) {
             <div className="container">
               <div className="section-head center">
                 <h2 className="h2" id="matrix-title">
-                  Vad förvaltarna berättar öppet
+                  Vad står på förvaltarnas webbplatser?
                 </h2>
                 <p className="lead">
                   <OpennessLead />

@@ -36,7 +36,7 @@ export function FeatureMatrix() {
 
   return (
     <div className="fm-wrap">
-      {shown.length > 0 && <MatrixBars items={bars} strongLabel="Ingår" weakLabel="Tillval, vissa nivåer eller nämns" countLabel="Listar tjänsten" />}
+      {shown.length > 0 && <MatrixBars items={bars} strongLabel="Ingår i priset" weakLabel="Finns, men kan kosta extra" countLabel="Har tjänsten" />}
       <details className="mx-adv">
         <summary>Visa hela matrisen med varje förvaltare</summary>
         <ScrollRegion label={`Tjänstematris för ${label}, rulla i sidled`} className="fm-scroll" hint>

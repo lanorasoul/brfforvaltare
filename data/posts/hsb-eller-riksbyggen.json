@@ -13,11 +13,11 @@
   "category": "Välja förvaltare",
   "published": "2026-11-27",
   "updated": "2026-11-27",
-  "answer": "Båda är stora kooperativa förvaltare med ekonomisk och teknisk förvaltning i hela landet, och ingen av dem anger pris. Riksbyggen har ett publicerat NKI på 71, över branschsnittet 68. HSB säljs av 21 regionala föreningar med egna paket och villkor. Valet avgör offerten, inte namnet.",
+  "answer": "Båda är stora kooperativa förvaltare med ekonomisk och teknisk förvaltning i hela landet, och ingen av dem anger pris. Riksbyggen får 3,6 av 5 i betyg av brf-styrelser, över snittet 3,4. HSB säljs av 21 regionala föreningar med egna paket och villkor. Valet avgör offerten, inte namnet.",
   "points": [
     "HSB har 106 kontor och Riksbyggen 60, enligt företagen själva.",
     "HSB Stockholm säljer tre paket för ekonomisk förvaltning. Riksbyggen har en grundtjänst med tillägg.",
-    "Riksbyggen fick NKI 71 i Prognoscentrets mätning 2025. För HSB finns inget publicerat värde.",
+    "Riksbyggen fick 3,6 av 5 i Prognoscentrets mätning bland brf-styrelser 2025. För HSB finns inget publicerat betyg.",
     "Ingen av dem skriver ut pris för förvaltningen. Be båda om offert på samma underlag."
   ],
   "body": [
@@ -65,9 +65,9 @@
           "Grundtjänst plus tillägg"
         ],
         [
-          "Kundnöjdhet (NKI 2025)",
-          "Inget publicerat värde",
-          "71, branschsnitt 68"
+          "Betyg från styrelser (2025)",
+          "Inget publicerat betyg",
+          "3,6 av 5, snittet är 3,4"
         ],
         [
           "Pris",
@@ -152,7 +152,7 @@
     },
     {
       "q": "Vilken har nöjdast kunder?",
-      "a": "Riksbyggen fick NKI 71 i Prognoscentrets mätning 2025, över branschsnittet 68. För HSB finns inget publicerat värde, och det betyder inte att kunderna är missnöjda. Simpleko, som ägs av Riksbyggen, låg högst med 78."
+      "a": "Riksbyggen fick 3,6 av 5 i Prognoscentrets mätning bland brf-styrelser 2025, över snittet 3,4. För HSB finns inget publicerat betyg, och det betyder inte att kunderna är missnöjda. Simpleko, som ägs av Riksbyggen, fick bäst betyg med 3,9."
     },
     {
       "q": "Kan vi ha HSB för ekonomin och Riksbyggen för tekniken?",

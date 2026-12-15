@@ -1,6 +1,7 @@
 // Gör om förvaltarnas data till enkla rader som kan skickas till webbläsaren.
 // Ingen filläsning här, så att klientkomponenter kan importera typerna och hjälpfunktionerna.
 import { placeOptions } from "./coverage";
+import { starRating, type Stars } from "./rating.ts";
 import { withBlock } from "./schema";
 import type { Category, Coverage, Extra, FeatureState, Level, Presence, Pricing, Provider, Service, ServiceBlock } from "./types";
 
@@ -30,8 +31,8 @@ export interface CompareRow {
   levelNames: string[];
   features: Record<string, FeatureState>;
   disclosure: Record<string, Presence>;
-  /** Senaste NKI från Prognoscentret, om förvaltaren har ett offentligt värde. */
-  nki: { value: number; year: number | null; average: number | null; url: string } | null;
+  /** Kundnöjdhet som 1 till 5 stjärnor, eller null om inget oberoende betyg finns. */
+  rating: Stars | null;
   /** Senaste datum då vi läste en sida från förvaltaren. */
   checked: string;
 }
@@ -64,7 +65,6 @@ function ref(p: Provider, id: string): SourceRef {
 }
 
 function rowOf(p: Provider, category: Category, b: ServiceBlock): CompareRow {
-  const nki = p.facts.ratings.filter((r) => r.kind === "nki").sort((a, c) => (c.year ?? 0) - (a.year ?? 0))[0];
   return {
     slug: p.slug,
     name: p.name,
@@ -84,7 +84,7 @@ function rowOf(p: Provider, category: Category, b: ServiceBlock): CompareRow {
     levelNames: b.levels.map((l) => l.name),
     features: b.features,
     disclosure: b.disclosure,
-    nki: nki ? { value: nki.value, year: nki.year ?? null, average: nki.average ?? null, url: ref(p, nki.source).url } : null,
+    rating: starRating(p),
     checked: p.checked,
   };
 }

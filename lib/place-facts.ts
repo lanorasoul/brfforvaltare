@@ -17,8 +17,8 @@ export interface PlaceFacts {
   tek: number;
   /** Publicerade priser för ekonomisk förvaltning, lägst först. */
   prices: { name: string; slug: string; perYear: number; row: ReturnType<typeof priceRow> }[];
-  /** Förvaltare med NKI bland dem som verkar på orten, högst först. */
-  nki: { name: string; slug: string; value: number; year: number | null; average: number | null }[];
+  /** Förvaltare med betyg från kunder bland dem som verkar på orten, bäst först. */
+  rated: { name: string; slug: string; value: number }[];
 }
 
 const word = (text: string, name: string) => new RegExp(`(^|[^a-z0-9])${fold(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(fold(text));
@@ -54,10 +54,10 @@ export function placeFacts(place: string, outcomes: Record<Category, GuideOutcom
     })
     .sort((a, b) => a.perYear - b.perYear);
 
-  const nki = all
+  const rated = all
     .flatMap((x) => {
-      const v = x.rows.find((r) => r.nki)?.nki;
-      return v ? [{ name: x.name, slug: x.slug, value: v.value, year: v.year, average: v.average }] : [];
+      const v = x.rows.find((r) => r.rating)?.rating;
+      return v ? [{ name: x.name, slug: x.slug, value: v.value }] : [];
     })
     .sort((a, b) => b.value - a.value);
 
@@ -68,7 +68,7 @@ export function placeFacts(place: string, outcomes: Record<Category, GuideOutcom
     eko: count.ekonomisk,
     tek: count.teknisk,
     prices,
-    nki,
+    rated,
   };
 }
 

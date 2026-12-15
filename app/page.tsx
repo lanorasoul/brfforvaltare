@@ -10,7 +10,7 @@ import { WhySwitch } from "@/components/WhySwitch";
 import { getProvider, getProviders, requireSource } from "@/lib/data";
 import { dateLong } from "@/lib/format";
 import { overviewRows } from "@/lib/overview";
-import { NKI_AVERAGE, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function Home() {
   const providers = getProviders();
   const rows = overviewRows(providers);
-  const withNki = rows.filter((r) => r.nki).length;
+  const rated = rows.filter((r) => r.rating).length;
 
   const cite = (slug: string, source: string) => {
     const p = getProvider(slug);
@@ -54,8 +54,8 @@ export default function Home() {
       a: "Kontrollera uppsägningstiden i det nuvarande avtalet, be flera förvaltare om offert, fatta beslut i styrelsen och säg upp avtalet skriftligt. Den nya förvaltaren sköter sedan överlämningen. Räkna med fyra till tolv månader från beslut till färdigt byte.",
     },
     {
-      q: "Vad är NKI?",
-      a: `Nöjd Kund-Index, ett mått från 0 till 100 som analysföretaget Prognoscentret tar fram varje år genom att fråga styrelser i omkring 6 500 bostadsrättsföreningar. Värden mellan 65 och 75 är medelgod nöjdhet. Branschsnittet ${NKI_AVERAGE.year} var ${NKI_AVERAGE.value}. ${withNki} av ${providers.length} förvaltare här har ett offentligt värde.`,
+      q: "Hur räknas betyget med stjärnor?",
+      a: `Betyget är 1 till 5 stjärnor. Finns minst 20 omdömen på Reco visar vi snittet av dem. Annars använder vi Prognoscentrets årliga mätning bland styrelser i bostadsrättsföreningar, omräknad till 1 till 5. Betyg som förvaltaren själv anger räknas inte. ${rated} av ${providers.length} förvaltare här har ett betyg.`,
     },
     {
       q: "Varför saknas pris hos många förvaltare?",
@@ -67,7 +67,7 @@ export default function Home() {
     },
     {
       q: "Varifrån kommer uppgifterna?",
-      a: `Pris, villkor, antal kunder, grundår och kontor kommer från förvaltarnas egna webbplatser. Kundnöjdhet kommer från Prognoscentret och omdömen från Reco. Varje uppgift länkar till sin källa. Uppgifterna lästes senast ${dateLong(SITE.dataCheckedAt)}.`,
+      a: `Pris, villkor, antal kunder, grundår och kontor kommer från förvaltarnas egna webbplatser. Betyget från kunder kommer från omdömen på Reco och från Prognoscentrets mätning bland styrelser. Varje uppgift länkar till sin källa. Uppgifterna lästes senast ${dateLong(SITE.dataCheckedAt)}.`,
     },
   ];
 
@@ -95,7 +95,7 @@ export default function Home() {
             Jämför förvaltare för er brf
           </h1>
           <p className="lead top-lead">
-            Jämför {providers.length} brf förvaltare: pris, kundnöjdhet och villkor för ekonomisk och teknisk förvaltning. Med källa till varje uppgift.
+            Jämför {providers.length} brf förvaltare: pris, betyg från kunder och villkor för ekonomisk och teknisk förvaltning. Med källa till varje uppgift.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-accent btn-xl" href="/hitta-forvaltare">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon } from "./icons";
 import { ProviderLogo } from "./ProviderLogo";
+import { Stars } from "./Stars";
 import { num } from "@/lib/format";
 import type { OverviewRow } from "@/lib/overview";
 import { priceRow } from "@/lib/price";
@@ -23,7 +24,7 @@ export function HeroPreview({ rows, total, lgh = 50 }: { rows: OverviewRow[]; to
           <span role="columnheader">Förvaltare</span>
           <span role="columnheader">Pris per år</span>
           <span role="columnheader" className="hp-hide-xs">
-            Kundnöjdhet
+            Betyg
           </span>
           <span role="columnheader" className="hp-hide-sm">
             Kunder
@@ -31,7 +32,6 @@ export function HeroPreview({ rows, total, lgh = 50 }: { rows: OverviewRow[]; to
         </div>
         {rows.map((r) => {
           const price = r.pricing ? priceRow({ slug: r.slug, name: r.name, pricing: r.pricing }, lgh) : null;
-          const review = r.ratings.filter((x) => x.kind !== "nki" && !x.ownClaim && (x.count ?? 0) >= 20).sort((a, b) => (b.count ?? 0) - (a.count ?? 0))[0];
           return (
             <div key={r.slug} className="hp-row" role="row">
               <span role="cell" className="hp-name">
@@ -42,13 +42,7 @@ export function HeroPreview({ rows, total, lgh = 50 }: { rows: OverviewRow[]; to
                 {price && price.perYear !== null ? priceLabel(price, price.perYear, "year") : <span className="hp-muted">Offert</span>}
               </span>
               <span role="cell" className="hp-hide-xs">
-                {r.nki ? (
-                  <span className="hp-chip hp-chip-nki">NKI {r.nki.value}</span>
-                ) : review ? (
-                  <span className="hp-chip">{review.value.toLocaleString("sv-SE")} av 5</span>
-                ) : (
-                  <span className="hp-muted">Inte mätt</span>
-                )}
+                {r.rating ? <Stars value={r.rating.value} size={13} /> : <span className="hp-muted">Inget betyg</span>}
               </span>
               <span role="cell" className="hp-num hp-hide-sm">
                 {r.clients ? num(r.clients.value) : <span className="hp-muted">Anges inte</span>}
