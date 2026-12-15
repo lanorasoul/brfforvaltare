@@ -19,7 +19,7 @@ export function WhySwitch() {
         <div className="ws-head">
           <span className="mono-label">Innan ni jämför</span>
           <h2 className="h2" id="ws-title">
-            Lönar det sig att <span className="text-accent">byta förvaltare?</span>
+            Lönar det sig att byta förvaltare?
           </h2>
           <p className="lead">Många styrelser är missnöjda med sin förvaltare, och skillnaden mellan förvaltarna är stor. Här är siffrorna, med källa till var och en.</p>
         </div>
@@ -94,7 +94,7 @@ export function WhySwitch() {
 
         <div className="ws-cta">
           <h3 className="h3">
-            Börja i tid. <span className="text-accent">Vi hjälper er.</span>
+            Börja i tid. Vi hjälper er.
           </h3>
           <p className="lead">Berätta vad föreningen behöver så matchar vi er med förvaltare som passar. Gratis och utan förpliktelser.</p>
           <div className="hero-actions">

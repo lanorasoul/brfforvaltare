@@ -1,0 +1,631 @@
+/*
+ * Redaktionell form, som en konsumenttidning: serif i rubrikerna, vänsterställt, tunna linjer i stället för
+ * svävande kort, inga skuggor, ingen glöd och inga glaseffekter. Läggs sist, före mobilreglerna.
+ */
+
+body {
+  background: var(--paper);
+  font-size: 18px;
+}
+
+/* ---------- rubriker i serif ---------- */
+
+body :is(h1, h2, h3, .display, .h1, .h2, .h3, .h4, .post-h2, .post-h3, .post-group-title, .post-more-title, .post-cta-title, .post-card-title, .ov-name, .pc-name, .cv-stat strong, .bignum) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+
+body .display {
+  font-size: clamp(40px, 5.4vw, 68px);
+  line-height: 1.04;
+}
+
+body .h1 {
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.06;
+}
+
+body .h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.1;
+}
+
+body .h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+}
+
+body .h4 {
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.lead {
+  color: var(--ink-2);
+}
+
+/* Inga tvåfärgade rubriker. */
+.text-accent {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+}
+
+/* ---------- bort med glöd, mönster och glas ---------- */
+
+.aurora,
+.facade,
+.hp-dots,
+.top-preview::before {
+  display: none;
+}
+
+/* ---------- menyn: en vanlig rad överst, inte en svävande kapsel ---------- */
+
+.nav-wrap {
+  inset: 0 0 auto 0;
+  padding-inline: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  pointer-events: auto;
+}
+
+.nav {
+  width: min(var(--container), 100%);
+  padding: 8px var(--gutter);
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.nav-brand {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nav-brand svg,
+.foot-name svg {
+  display: none;
+}
+
+.nav-link {
+  border-radius: 0;
+  font-size: 16px;
+}
+
+.nav-link:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.nav-link[aria-current="page"] {
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.nav-cta {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-btn);
+}
+
+.nav-toggle {
+  border-radius: var(--r-btn);
+}
+
+.nav-sheet {
+  top: 100%;
+  border-radius: 0 0 var(--r-panel) var(--r-panel);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.nav-sheet-link {
+  border-radius: var(--r-btn);
+}
+
+/* ---------- knappar: platta, raka hörn, utan pilcirkel ---------- */
+
+.btn {
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: var(--r-btn);
+  font-size: 16.5px;
+  letter-spacing: 0;
+  transition: background-color 0.15s;
+}
+
+.btn-xl {
+  height: 52px;
+  padding: 0 24px;
+  border-radius: var(--r-btn);
+  font-size: 18px;
+}
+
+.btn-icon {
+  display: none;
+}
+
+.btn-accent,
+.btn-accent:hover {
+  background: var(--accent);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-dark,
+.btn-dark:hover {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.btn-dark:hover {
+  background: #33332e;
+}
+
+.btn-quiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.btn-quiet:hover {
+  background: var(--panel);
+}
+
+/* ---------- etiketter: vanlig text, inte maskinskrift ---------- */
+
+.mono-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.chip-dark {
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+/* ---------- ytor: linjer i stället för svävande kort ---------- */
+
+.ui-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ui-tile,
+.tile {
+  border-radius: var(--r-tile);
+  background: #fff;
+}
+
+.panel {
+  border-radius: var(--r-panel);
+}
+
+.pill {
+  border-radius: 4px;
+  background: transparent;
+}
+
+/* Inga kort som lyfter vid hovring. */
+.pc:hover,
+.post-card:hover,
+.post-card:focus-within {
+  transform: none;
+  box-shadow: none;
+}
+
+.pc:hover,
+.post-card:hover {
+  border-color: var(--line-strong);
+}
+
+/* ---------- startsidans topp: vänsterställd, text till vänster och tabell till höger ---------- */
+
+.top {
+  padding-top: calc(var(--nav-h) + clamp(48px, 6vw, 88px));
+}
+
+.top-inner {
+  text-align: left;
+}
+
+.top .display {
+  max-width: 14ch;
+  margin-inline: 0;
+}
+
+.top-lead {
+  margin: 22px 0 0;
+}
+
+.top .hero-actions {
+  justify-content: flex-start;
+  margin-top: 30px;
+}
+
+.top-proof {
+  justify-content: flex-start;
+  margin-top: 22px;
+}
+
+.top-preview {
+  max-width: none;
+  margin: 44px 0 0;
+}
+
+@media (min-width: 1080px) {
+  .top-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  .top-inner > * {
+    grid-column: 1;
+  }
+
+  .top-inner > .top-preview {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin-top: 6px;
+  }
+}
+
+/* Förhandstabellen ser ut som en tabell i en tidning, inte som ett appfönster. */
+.hp-bar {
+  padding: 0 0 10px;
+}
+
+.hp-table {
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+
+.hp-chip {
+  border-radius: 4px;
+  font-family: var(--font-sans);
+}
+
+/* ---------- sektionsrubriker vänsterställda ---------- */
+
+.center,
+.section-head.center,
+.home-band-head,
+.ov-section-head,
+.ws-head,
+.post-strip-head {
+  text-align: left;
+  justify-items: start;
+  margin-inline: 0;
+}
+
+.center .lead,
+.home-band-head .lead,
+.ov-section-head .lead,
+.ws-head .lead,
+.post-strip-head .lead {
+  margin-inline: 0;
+}
+
+.post-strip-more {
+  justify-content: flex-start;
+}
+
+/* ---------- tabeller och kort med raka, lugna linjer ---------- */
+
+.post-table-wrap,
+.dtable-wrap,
+.kf-scroll,
+.fm-scroll,
+.matrix-scroll,
+.cp-wrap {
+  border-radius: var(--r-tile);
+}
+
+.post-table thead th,
+.dtable thead th,
+.kf thead th {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.post-answer {
+  border-radius: 0;
+  border: 0;
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+  box-shadow: none;
+}
+
+.post-note {
+  border-radius: 0;
+}
+
+.post-cta,
+.post-card,
+.pc,
+.cv-stat,
+.cv-chart,
+.mxb-list,
+.alt-list li,
+.ov-card,
+.ov-stat,
+.ov-price,
+.pc-price {
+  border-radius: var(--r-tile);
+}
+
+.post-card,
+.pc,
+.ov-card {
+  background: #fff;
+}
+
+.post-points li::before {
+  background: var(--accent);
+  box-shadow: none;
+  width: 8px;
+  height: 8px;
+  top: 0.62em;
+  left: 6px;
+}
+
+/* Prisstaplarna i grönt i stället för rött. */
+.cv-bar-fill {
+  background: var(--accent);
+}
+
+/* ---------- sidhuvud på undersidor ---------- */
+
+.page-head {
+  border-bottom: 1px solid var(--line);
+}
+
+.foot-name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ---------- små etiketter ovanför rubrikerna tas bort, rubriken räcker ---------- */
+
+.home-band-head > .mono-label,
+.ov-section-head > .mono-label,
+.ws-head > .mono-label,
+.post-strip-head > .mono-label,
+.section-head > .mono-label {
+  display: none;
+}
+
+/* ---------- siffror och tidslinje: linjer som i en tidningsgrafik, inga kort ---------- */
+
+.ws-stat,
+.ws-time {
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ws-stat {
+  padding: 18px 0 0;
+}
+
+.ws-stats {
+  gap: 32px;
+}
+
+.ws-big span {
+  color: var(--ink-2);
+}
+
+.ws-time {
+  margin-top: 48px;
+  padding: 18px 0 0;
+}
+
+.ws-h {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.ws-steps::before,
+.ws-steps::after {
+  display: none;
+}
+
+.ws-steps {
+  counter-reset: steg;
+  gap: 32px;
+}
+
+.ws-steps li {
+  counter-increment: steg;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ws-steps li::before {
+  content: counter(steg);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.ws-pill,
+.is-now .ws-pill {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.ws-pill i {
+  display: none;
+}
+
+.ws-cta {
+  justify-items: start;
+  text-align: left;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.ws-cta .hero-actions {
+  justify-content: flex-start;
+}
+
+/* ---------- förvaltarkorten: ett kort med linjer, inte lådor i lådor ---------- */
+
+.ov-card {
+  padding: 18px 20px;
+  border-radius: var(--r-tile);
+  background: #fff;
+}
+
+.ov-price,
+.ov-stat {
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.ov-tag {
+  border-radius: 4px;
+  background: transparent;
+  font-family: var(--font-sans);
+}
+
+.ov-controls {
+  justify-content: flex-start;
+  border-radius: var(--r-tile);
+}
+
+/* ---------- vanliga frågor: en lista med linjer ---------- */
+
+.faq {
+  gap: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.faq-item {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.faq-q {
+  padding-inline: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+
+.faq-a {
+  padding-inline: 0;
+}
+
+.faq-icon {
+  background: none;
+}
+
+@media (max-width: 900px) {
+  .ws-steps li {
+    padding-left: 0;
+  }
+
+  .ws-pill {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .ws-stat,
+  .ws-time {
+    padding: 18px 0 0;
+    border-radius: 0;
+  }
+}
+
+/* ---------- kategorisidorna ---------- */
+
+.cbar {
+  border-radius: var(--r-tile);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.cv-stat {
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+}
+
+.pc-price {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.pc-chips li,
+.rel-chips a {
+  border-radius: 4px;
+}
+
+.mxb-list {
+  border-radius: var(--r-tile);
+}
+
+.mx-adv > summary {
+  border-radius: var(--r-btn);
+}
+
+/* Länken för att hoppa till innehållet syns bara när den har fokus. */
+.skip-link {
+  top: 0;
+  transform: translateY(-110%);
+  transition: transform 0.15s;
+}
+
+.skip-link:focus {
+  top: 0;
+  transform: translateY(12px);
+}

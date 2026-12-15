@@ -41,7 +41,6 @@ export function PageHead({
   return (
     <header className="page-head">
       {ld && <JsonLd data={ld} />}
-      <div className="aurora aurora-soft" aria-hidden="true" />
       <div className="container">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Brödsmula" className="crumbs small">

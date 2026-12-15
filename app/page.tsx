@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
-import { HeroFacade } from "@/components/HeroFacade";
 import { ArrowIcon, CheckIcon, ExternalIcon } from "@/components/icons";
 import { HeroPreview } from "@/components/HeroPreview";
-import { LogoMarquee } from "@/components/LogoMarquee";
 import { JsonLd } from "@/components/JsonLd";
 import { PostStrip } from "@/components/PostMore";
 import { ProviderOverview } from "@/components/ProviderOverview";
@@ -92,17 +90,9 @@ export default function Home() {
     <>
       <JsonLd data={ld} />
       <section className="top">
-        <div className="aurora" aria-hidden="true" />
-        <HeroFacade />
         <div className="container top-inner">
-          <p className="top-kicker">
-            <span className="top-kicker-dot" aria-hidden="true" />
-            Oberoende jämförelse för bostadsrättsföreningar
-          </p>
           <h1 className="display">
-            Jämför förvaltare
-            <br />
-            <span className="text-accent">för er brf</span>
+            Jämför förvaltare för er brf
           </h1>
           <p className="lead top-lead">
             Jämför {providers.length} brf förvaltare: pris, kundnöjdhet och villkor för ekonomisk och teknisk förvaltning. Med källa till varje uppgift.
@@ -135,8 +125,6 @@ export default function Home() {
         </div>
       </section>
 
-      <LogoMarquee items={rows.map((r) => ({ slug: r.slug, name: r.name, logo: r.logo }))} />
-
       <WhySwitch />
 
       <section className="ov-section" id="forvaltare" aria-labelledby="ov-title">
@@ -144,7 +132,7 @@ export default function Home() {
           <div className="ov-section-head">
             <span className="mono-label">Jämförelsen</span>
             <h2 className="h2" id="ov-title">
-              Förvaltare för <span className="text-accent">bostadsrättsföreningar</span>
+              Förvaltare för bostadsrättsföreningar
             </h2>
             <p className="lead">Ange antal lägenheter så räknas priset om.</p>
           </div>

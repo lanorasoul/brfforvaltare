@@ -1,45 +1,46 @@
 /* Tokens, grundstil och byggstenar. Alla selektorer är en klass, så ingenting vinner över något annat av misstag. */
 
 :root {
-  /* Ljust och varmt: vitt papper, stenfärgade paneler, nästan svart text. */
-  --paper: #ffffff;
-  --ink: #141418;
-  --ink-2: #55565e;
-  --ink-3: #6b6c74;
-  --panel: #f6f4f1;
-  --panel-2: #eeebe6;
-  --line: #e9e5df;
-  --line-strong: #d6d1c9;
-  --dot-off: #e3dfd8;
-  --mark-est: #8b8d96;
+  /* Redaktionell stil, som en konsumenttidning: varmt papper, svart text, en lugn grön färg och tunna linjer. */
+  --paper: #fbfaf6;
+  --ink: #1b1b18;
+  --ink-2: #4b4b45;
+  --ink-3: #66665f;
+  --panel: #f2f0ea;
+  --panel-2: #e9e6de;
+  --line: #e1ddd3;
+  --line-strong: #c9c4b8;
+  --dot-off: #dcd8ce;
+  --mark-est: #85857d;
 
-  /* Accenten klarar 4,5:1 mot vit text. Ljusare toner används bara till glöd och diagram. */
-  --accent: #dc2f1b;
-  --accent-hover: #c42614;
-  --accent-bright: #ff4a2e;
-  --accent-pink: #ff4f8b;
-  --accent-soft: #fff0ec;
-  --accent-glow: rgba(240, 58, 34, 0.42);
-  --ok: #1f8a5b;
-  --ok-soft: #e8f6ef;
+  /* Accenten klarar 4,5:1 mot vit text och mot papperet. */
+  --accent: #1f5c46;
+  --accent-hover: #174836;
+  --accent-bright: #2b7559;
+  --accent-pink: #1f5c46;
+  --accent-soft: #e7efea;
+  --accent-glow: transparent;
+  --ok: #1f7a52;
+  --ok-soft: #e6f2eb;
 
-  /* Ytor som skiljer ut sig från papperet: paneler och band. Alla är ljusa. */
-  --band: #f6f4f1;
-  --band-2: #ffffff;
-  --band-3: #f1eee9;
-  --band-line: #e8e4de;
-  --band-ink: #141418;
-  --band-ink-2: #5f6068;
-  --accent-on-band: #dc2f1b;
+  --band: #f2f0ea;
+  --band-2: #fbfaf6;
+  --band-3: #ece9e1;
+  --band-line: #e1ddd3;
+  --band-ink: #1b1b18;
+  --band-ink-2: #4b4b45;
+  --accent-on-band: #1f5c46;
 
-  --font-sans: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Ingen maskinskrift: etiketter och tabellhuvuden skrivs med samma typsnitt som brödtexten. */
+  --font-mono: var(--font-sans);
 
-  --r-panel: 26px;
-  --r-tile: 18px;
-  --r-btn: 14px;
+  --r-panel: 10px;
+  --r-tile: 8px;
+  --r-btn: 6px;
 
-  --shadow-float: 0 1px 0 rgba(20, 20, 24, 0.04), 0 30px 70px -36px rgba(20, 20, 24, 0.32);
+  --shadow-float: none;
 
   --container: 1200px;
   --gutter: 24px;
@@ -396,8 +397,7 @@ svg {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-3);
 }
 
@@ -412,8 +412,7 @@ svg {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 

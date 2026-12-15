@@ -17,11 +17,6 @@ export function HeroPreview({ rows, total, lgh = 50 }: { rows: OverviewRow[]; to
         <span className="mono-label">
           Jämförelse · {lgh} lgh<span className="hp-hide-sm"> · namnordning</span>
         </span>
-        <span className="hp-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
       </div>
       <div className="hp-table ui-tile" role="table" aria-label={`Utdrag ur jämförelsen för ${lgh} lägenheter`}>
         <div className="hp-row hp-head" role="row">
