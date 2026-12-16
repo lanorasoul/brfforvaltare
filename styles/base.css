@@ -1,50 +1,49 @@
 /* Tokens, grundstil och byggstenar. Alla selektorer är en klass, så ingenting vinner över något annat av misstag. */
 
 :root {
-  /* Redaktionell stil, som en konsumenttidning: varmt papper, svart text, en lugn grön färg och tunna linjer. */
-  --paper: #fbfaf6;
-  --ink: #1b1b18;
-  --ink-2: #4b4b45;
-  --ink-3: #66665f;
-  --panel: #f2f0ea;
-  --panel-2: #e9e6de;
-  --line: #e1ddd3;
-  --line-strong: #c9c4b8;
-  --dot-off: #dcd8ce;
-  --mark-est: #85857d;
+  /* Modern och ljus, som en nordisk konsumenttjänst: vitt, ljusgrå sektioner, en frisk grön färg. */
+  --paper: #ffffff;
+  --ink: #101828;
+  --ink-2: #475467;
+  --ink-3: #667085;
+  --panel: #f5f7f6;
+  --panel-2: #eaeeec;
+  --line: #e4e7ec;
+  --line-strong: #d0d5dd;
+  --dot-off: #e4e7ec;
+  --mark-est: #98a2b3;
 
-  /* Accenten klarar 4,5:1 mot vit text och mot papperet. */
-  --accent: #1f5c46;
-  --accent-hover: #174836;
-  --accent-bright: #2b7559;
-  --accent-pink: #1f5c46;
-  --accent-soft: #e7efea;
+  /* Accenten klarar 4,5:1 mot vit text. */
+  --accent: #0b6b4f;
+  --accent-hover: #08573f;
+  --accent-bright: #12a37a;
+  --accent-pink: #0b6b4f;
+  --accent-soft: #e6f4ee;
   --accent-glow: transparent;
-  --ok: #1f7a52;
-  --ok-soft: #e6f2eb;
+  --ok: #0b7a55;
+  --ok-soft: #e6f4ee;
 
-  --band: #f2f0ea;
-  --band-2: #fbfaf6;
-  --band-3: #ece9e1;
-  --band-line: #e1ddd3;
-  --band-ink: #1b1b18;
-  --band-ink-2: #4b4b45;
-  --accent-on-band: #1f5c46;
+  --band: #f5f7f6;
+  --band-2: #ffffff;
+  --band-3: #eef2f0;
+  --band-line: #e4e7ec;
+  --band-ink: #101828;
+  --band-ink-2: #475467;
+  --accent-on-band: #0b6b4f;
 
-  --font-sans: "EB Garamond Variable", "EB Garamond", Garamond, Georgia, serif;
-  --font-serif: "EB Garamond Variable", "EB Garamond", Garamond, Georgia, serif;
-  /* Ingen maskinskrift: etiketter och tabellhuvuden skrivs med samma typsnitt som brödtexten. */
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-sans);
   --font-mono: var(--font-sans);
 
-  --r-panel: 10px;
-  --r-tile: 8px;
-  --r-btn: 6px;
+  --r-panel: 16px;
+  --r-tile: 14px;
+  --r-btn: 10px;
 
-  --shadow-float: none;
+  --shadow-float: 0 1px 2px rgba(16, 24, 40, 0.05);
 
   --container: 1200px;
   --gutter: 24px;
-  --nav-h: 56px;
+  --nav-h: 64px;
 
   color-scheme: light;
 }

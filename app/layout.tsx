@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/eb-garamond";
-import "@fontsource-variable/eb-garamond/wght-italic.css";
+import "@fontsource-variable/schibsted-grotesk";
 import "../styles/base.css";
 import "../styles/nav.css";
 import "../styles/hero.css";
@@ -16,6 +15,7 @@ import "../styles/home.css";
 import "../styles/post.css";
 import "../styles/visual.css";
 import "../styles/editorial.css";
+import "../styles/modern.css";
 import "../styles/mobile.css";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
